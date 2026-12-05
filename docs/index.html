@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Suit — 100% Offline PDF Compressor (Exact KB) &amp; Utility</title>
+  <meta name="description" content="Compress PDFs to an exact KB target, merge, split, stitch ID cards, redact, and convert images 100% offline. Native app for Android (~20 MB), Windows, and Linux. Zero cloud uploads." />
+  <link rel="canonical" href="https://ananth170302005.github.io/document-suit-releases/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Document Suit — 100% Offline PDF &amp; Image Utility" />
+  <meta property="og:description" content="Compress PDFs to exact KB for exam &amp; government forms without uploading sensitive documents online. Android, Windows &amp; Linux." />
+  <meta property="og:url" content="https://ananth170302005.github.io/document-suit-releases/" />
+  <meta name="theme-color" content="#0b1220" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230f172a'/%3E%3Cpath d='M32 14L50 24L32 34L14 24Z' fill='%2338bdf8'/%3E%3Cpath d='M14 33L32 43L50 33' fill='none' stroke='%2360a5fa' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 42L32 52L50 42' fill='none' stroke='%232563eb' stroke-width='4.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #080d18;
+      --surface: #111827;
+      --surface-2: #182235;
+      --border: #24324a;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #2563eb;
+      --green: #34d399;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at 20% 0%, #13213c 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+    /* Nav */
+    header {
+      position: sticky; top: 0; z-index: 20;
+      backdrop-filter: blur(12px);
+      background: rgba(8, 13, 24, 0.8);
+      border-bottom: 1px solid rgba(36, 50, 74, 0.7);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 16px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.05rem; }
+    .brand svg { width: 30px; height: 30px; flex-shrink: 0; }
+    .nav-links { display: flex; align-items: center; gap: 22px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta {
+      background: var(--accent-2); color: #fff !important;
+      padding: 8px 15px; border-radius: 9px; font-weight: 600;
+    }
+    .nav-cta:hover { background: #1d4ed8; }
+
+    /* Hero */
+    .hero { padding: 72px 0 48px; text-align: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 6px 14px; border-radius: 999px;
+      background: rgba(52, 211, 153, 0.12);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: var(--green); font-size: 0.84rem; font-weight: 600;
+      margin-bottom: 22px;
+    }
+    .pill .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.25rem);
+      line-height: 1.12; letter-spacing: -0.025em;
+      max-width: 780px; margin: 0 auto 18px;
+    }
+    h1 span {
+      background: linear-gradient(90deg, #38bdf8, #818cf8);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .sub {
+      color: var(--muted); font-size: clamp(1rem, 2.2vw, 1.15rem);
+      max-width: 650px; margin: 0 auto 30px;
+    }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 12px;
+      margin-bottom: 18px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 13px 22px; border-radius: 11px; font-weight: 600; font-size: 0.98rem;
+      border: 1px solid var(--border); background: var(--surface);
+      transition: transform 0.12s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563eb, #0284c7);
+      border-color: transparent; color: #fff;
+      box-shadow: 0 8px 24px rgba(37, 99, 235, 0.35);
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .meta-strip {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 18px;
+      color: var(--muted); font-size: 0.85rem; margin-top: 10px;
+    }
+    .meta-strip span::before { content: "✓ "; color: var(--green); font-weight: 700; }
+
+    /* Sections */
+    section { padding: 48px 0; }
+    .sec-head { text-align: center; margin-bottom: 32px; }
+    .sec-head h2 { font-size: clamp(1.45rem, 3vw, 2rem); margin-bottom: 8px; }
+    .sec-head p { color: var(--muted); max-width: 600px; margin: 0 auto; }
+
+    /* Download Grid */
+    .dl-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 16px;
+    }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 22px;
+      display: flex; flex-direction: column; gap: 12px;
+    }
+    .card.recommended {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.25), 0 12px 30px rgba(2, 132, 199, 0.14);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .os-title { font-size: 1.1rem; font-weight: 700; }
+    .tag {
+      font-size: 0.74rem; padding: 3px 9px; border-radius: 999px;
+      background: var(--surface-2); color: var(--muted); border: 1px solid var(--border);
+    }
+    .tag.rec { background: rgba(56, 189, 248, 0.15); color: var(--accent); border-color: rgba(56, 189, 248, 0.4); }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .dl-btn {
+      margin-top: auto; width: 100%; padding: 11px 14px; border-radius: 10px;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-weight: 600; font-size: 0.92rem; text-align: center;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .dl-btn:hover { border-color: var(--accent); background: #1e2c45; }
+    .card.recommended .dl-btn.primary-dl {
+      background: var(--accent-2); border-color: transparent; color: #fff;
+    }
+    .dl-sub { font-size: 0.8rem; color: var(--muted); display: flex; gap: 14px; flex-wrap: wrap; }
+    .dl-sub a { color: var(--accent); }
+    .dl-sub a:hover { text-decoration: underline; }
+
+    /* Features */
+    .feat-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+    .feat {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 20px;
+    }
+    .feat h3 { font-size: 1.02rem; margin-bottom: 6px; display: flex; align-items: center; gap: 8px; }
+    .feat p { color: var(--muted); font-size: 0.9rem; }
+
+    /* Pricing */
+    .price-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px; max-width: 780px; margin: 0 auto;
+    }
+    .price-card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 26px;
+    }
+    .price-card.pro {
+      border-color: var(--accent);
+      background: linear-gradient(180deg, rgba(37, 99, 235, 0.12), var(--surface) 55%);
+    }
+    .price-val { font-size: 2.1rem; font-weight: 800; margin: 10px 0 4px; }
+    .price-val small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    .price-list { list-style: none; margin-top: 16px; display: grid; gap: 9px; font-size: 0.92rem; color: #cbd5e1; }
+    .price-list li::before { content: "✓ "; color: var(--green); font-weight: 700; }
+    .trust-note {
+      margin-top: 14px; padding: 10px 12px; border-radius: 9px;
+      background: rgba(52, 211, 153, 0.08); border: 1px solid rgba(52, 211, 153, 0.25);
+      color: #a7f3d0; font-size: 0.82rem;
+    }
+
+    /* FAQ */
+    .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 12px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 15px 18px;
+    }
+    summary { cursor: pointer; font-weight: 600; font-size: 0.96rem; }
+    details p { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+
+    footer {
+      border-top: 1px solid var(--border); padding: 30px 0 44px;
+      margin-top: 32px; color: var(--muted); font-size: 0.86rem;
+    }
+    .foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between;
+      align-items: center; gap: 14px;
+    }
+    .foot-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .foot-links a:hover { color: var(--text); }
+
+    @media (max-width: 640px) {
+      .nav-links a:not(.nav-cta) { display: none; }
+      .hero { padding-top: 46px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#">
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <rect width="64" height="64" rx="14" fill="#172554"/>
+          <path d="M32 14L50 24L32 34L14 24Z" fill="#38bdf8"/>
+          <path d="M14 33L32 43L50 33" fill="none" stroke="#60a5fa" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M14 42L32 52L50 42" fill="none" stroke="#3b82f6" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Document Suit</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://github.com/ananth170302005/document-suit-releases" target="_blank" rel="noopener">Releases</a>
+        <a class="nav-cta" href="#download">Download</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="pill">
+        <span class="dot"></span>
+        <span>100% Offline Engine • Works in Airplane Mode • <strong id="ver-badge">Latest Release</strong></span>
+      </div>
+      <h1>Compress PDFs to <span>Exact KB</span> Without Uploading Your Documents</h1>
+      <p class="sub">
+        Stop uploading Aadhaar cards, bank statements, and exam marksheets to random websites.
+        Document Suit runs a native PDF &amp; image engine directly on your Android, Windows, or Linux device.
+      </p>
+      <div class="hero-actions">
+        <a id="primary-cta" class="btn btn-primary" href="#download">Download Free</a>
+        <a class="btn" href="https://github.com/ananth170302005/document-suit-releases/releases/latest" target="_blank" rel="noopener">View All Releases &amp; SHA-256</a>
+      </div>
+      <div class="meta-strip">
+        <span>Zero cloud uploads</span>
+        <span>~20 MB Android APK</span>
+        <span>No account required</span>
+        <span>Native Android, Windows &amp; Linux</span>
+      </div>
+    </section>
+
+    <section id="download">
+      <div class="sec-head">
+        <h2>Download Document Suit</h2>
+        <p>Direct signed builds hosted on GitHub Releases. Every release ships with a verifiable <code>SHA256SUMS.txt</code>.</p>
+      </div>
+      <div class="dl-grid">
+        <article class="card" id="card-android">
+          <div class="card-top">
+            <span class="os-title">Android</span>
+            <span class="tag" id="tag-android">Android 7.0+</span>
+          </div>
+          <p>Release-signed APK. Compact 64-bit build for all modern phones, plus universal APK for older 32-bit devices.</p>
+          <a id="dl-android-arm64" class="dl-btn primary-dl" href="https://github.com/ananth170302005/document-suit-releases/releases/latest">
+            <span>Download APK (arm64)</span>
+            <span id="size-android-arm64">~20 MB</span>
+          </a>
+          <div class="dl-sub">
+            <a id="dl-android-univ" href="https://github.com/ananth170302005/document-suit-releases/releases/latest">Universal APK (32+64-bit)</a>
+          </div>
+        </article>
+
+        <article class="card" id="card-windows">
+          <div class="card-top">
+            <span class="os-title">Windows</span>
+            <span class="tag" id="tag-windows">Windows 10 / 11 (x64)</span>
+          </div>
+          <p>Portable ZIP archive—extract and run immediately with no bloated background services or telemetry.</p>
+          <a id="dl-windows" class="dl-btn primary-dl" href="https://github.com/ananth170302005/document-suit-releases/releases/latest">
+            <span>Download Windows ZIP</span>
+            <span id="size-windows">x64</span>
+          </a>
+          <div class="dl-sub">
+            <span>Extract &amp; launch <code>document_suit.exe</code></span>
+          </div>
+        </article>
+
+        <article class="card" id="card-linux">
+          <div class="card-top">
+            <span class="os-title">Linux</span>
+            <span class="tag" id="tag-linux">x86_64</span>
+          </div>
+          <p>Lightweight native GTK bundle as a portable <code>.tar.gz</code> or Snap package for Ubuntu, Fedora, and Debian.</p>
+          <a id="dl-linux-tar" class="dl-btn primary-dl" href="https://github.com/ananth170302005/document-suit-releases/releases/latest">
+            <span>Download Linux (.tar.gz)</span>
+            <span id="size-linux-tar">x64</span>
+          </a>
+          <div class="dl-sub">
+            <a id="dl-linux-snap" href="https://github.com/ananth170302005/document-suit-releases/releases/latest">Download .snap package</a>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="sec-head">
+        <h2>Built for Real Document Workflows</h2>
+        <p>Fast local processing powered by an embedded native PDF engine—no internet needed after installation.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat">
+          <h3>Exact Target KB Compression</h3>
+          <p>Need a scanned PDF strictly under 100 KB, 200 KB, or 500 KB for a college or government portal? Enter the exact target size and let the local engine hit it cleanly.</p>
+        </div>
+        <div class="feat">
+          <h3>Smart Quality Presets</h3>
+          <p>Choose Screen, eBook, Print, or Lossless presets with automatic image optimization and a built-in guarantee never to inflate already-small PDFs.</p>
+        </div>
+        <div class="feat">
+          <h3>ID Card Front + Back Stitch</h3>
+          <p>Combine front and back scans of ID cards cleanly onto a single aligned page without opening heavy desktop design software.</p>
+        </div>
+        <div class="feat">
+          <h3>Merge, Split &amp; Reorder</h3>
+          <p>Combine multiple PDFs, extract specific page ranges, rotate, or split large packets in seconds directly on device storage.</p>
+        </div>
+        <div class="feat">
+          <h3>Permanent Local Redaction</h3>
+          <p>Black out sensitive numbers, signatures, or addresses offline before sharing statements—without ever sending the unredacted file to a server.</p>
+        </div>
+        <div class="feat">
+          <h3>Unlimited Image Converter</h3>
+          <p>Convert and optimize JPG, PNG, and WebP files locally with zero daily caps, even on the free tier.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing">
+      <div class="sec-head">
+        <h2>Simple, Honest Pricing</h2>
+        <p>Try everything free every day. Unlock unlimited lifetime use once—across all your devices.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price-card">
+          <h3>Free Forever</h3>
+          <div class="price-val">₹0 <small>/ forever</small></div>
+          <ul class="price-list">
+            <li>Unlimited local Image Converter</li>
+            <li>Daily free PDF tasks (compress, merge, split &amp; more)</li>
+            <li>100% offline processing, no ads</li>
+            <li>No login or account required</li>
+          </ul>
+        </div>
+        <div class="price-card pro">
+          <h3>Lifetime Pro Unlock</h3>
+          <div class="price-val">₹19 <small>one-time</small></div>
+          <ul class="price-list">
+            <li>Unlimited PDF tasks forever</li>
+            <li>Works across Android, Windows &amp; Linux</li>
+            <li>100% offline after activation</li>
+            <li>Restore anytime with your license key or 12-digit UPI UTR</li>
+          </ul>
+          <div class="trust-note">
+            <strong>Zero recurring charges:</strong> One-time ₹19 payment only. No subscription and no UPI AutoPay mandate.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq">
+      <div class="sec-head">
+        <h2>Frequently Asked Questions</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Do my PDFs or images ever get uploaded to a server?</summary>
+          <p>No. Every PDF compression, merge, redaction, and image conversion happens locally on your CPU and storage. You can turn on Airplane Mode and every tool continues working normally. Network access is only used if you choose to purchase or sync a ₹19 Pro license.</p>
+        </details>
+        <details>
+          <summary>Why is the Android APK ~20 MB?</summary>
+          <p>Document Suit bundles a complete native PDF rendering and compression engine right inside the APK so it does not rely on cloud APIs or external server calls.</p>
+        </details>
+        <details>
+          <summary>Can I verify the downloaded files are authentic?</summary>
+          <p>Yes. Every release on GitHub includes a generated <code>SHA256SUMS.txt</code> file so you can check the cryptographic hash of any APK, ZIP, or tarball before installing.</p>
+        </details>
+        <details>
+          <summary>How do I restore my ₹19 license if I change phones or reinstall?</summary>
+          <p>Open the License screen in Document Suit and paste your license key—or enter the 12-digit UPI UTR / transaction reference from your payment receipt to sync it instantly.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap foot">
+      <div>© <span id="yr"></span> Document Suit • Built for offline privacy.</div>
+      <div class="foot-links">
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="https://github.com/ananth170302005/document-suit-releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/ananth170302005/document-suit-releases/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="mailto:zenvort@outlook.com">Support</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      // Highlight visitor's OS card
+      const ua = navigator.userAgent.toLowerCase();
+      let os = "android";
+      if (ua.includes("android")) os = "android";
+      else if (ua.includes("win")) os = "windows";
+      else if (ua.includes("linux")) os = "linux";
+
+      const card = document.getElementById("card-" + os);
+      const tag = document.getElementById("tag-" + os);
+      if (card) card.classList.add("recommended");
+      if (tag) { tag.textContent = "Recommended for you"; tag.classList.add("rec"); }
+
+      const primaryCta = document.getElementById("primary-cta");
+      const labels = {
+        android: "Download for Android",
+        windows: "Download for Windows",
+        linux: "Download for Linux"
+      };
+      if (primaryCta) primaryCta.textContent = labels[os] || "Download Free";
+
+      const fmtSize = (bytes) => {
+        if (!bytes) return "";
+        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
+      };
+
+      // Dynamically wire latest GitHub Release assets + real sizes
+      fetch("https://api.github.com/repos/ananth170302005/document-suit-releases/releases/latest")
+        .then((r) => (r.ok ? r.json() : null))
+        .then((rel) => {
+          if (!rel || !Array.isArray(rel.assets)) return;
+          if (rel.tag_name) {
+            document.getElementById("ver-badge").textContent = rel.tag_name;
+          }
+          const findAsset = (re) => rel.assets.find((a) => re.test(a.name));
+          const map = [
+            ["dl-android-arm64", "size-android-arm64", /Android-arm64\.apk$/i],
+            ["dl-android-univ", null, /Android-universal\.apk$/i],
+            ["dl-windows", "size-windows", /Windows-x64\.zip$/i],
+            ["dl-linux-tar", "size-linux-tar", /Linux-x64\.tar\.gz$/i],
+            ["dl-linux-snap", null, /Linux-amd64\.snap$/i],
+          ];
+          const primaryUrls = {};
+          map.forEach(([linkId, sizeId, pattern]) => {
+            const asset = findAsset(pattern);
+            if (!asset) return;
+            const el = document.getElementById(linkId);
+            if (el) el.href = asset.browser_download_url;
+            if (sizeId) {
+              const sEl = document.getElementById(sizeId);
+              if (sEl) sEl.textContent = fmtSize(asset.size);
+            }
+            if (linkId === "dl-android-arm64") primaryUrls.android = asset.browser_download_url;
+            if (linkId === "dl-windows") primaryUrls.windows = asset.browser_download_url;
+            if (linkId === "dl-linux-tar") primaryUrls.linux = asset.browser_download_url;
+          });
+          if (primaryCta && primaryUrls[os]) {
+            primaryCta.href = primaryUrls[os];
+          }
+        })
+        .catch(() => {});
+    })();
+  </script>
+</body>
+</html>

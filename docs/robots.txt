@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://ananth170302005.github.io/document-suit-releases/sitemap.xml
