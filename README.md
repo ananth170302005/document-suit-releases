@@ -18,6 +18,12 @@
 | **Linux (Snap Package)** | `DocumentSuit-v1.1.2-Linux-amd64.snap` | [Download .snap](https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Linux-amd64.snap) |
 | **Checksums** | `SHA256SUMS.txt` | [Verify SHA-256](https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/SHA256SUMS.txt) |
 
+### VirusTotal Clean Scan Reports (v1.1.2)
+
+- **Android arm64 APK:** [View VirusTotal Report](https://www.virustotal.com/gui/file/f925273f4b0c4ead4cf8718f677b593acc0ec1f834078304fb573662bace845b/detection)
+- **Android Universal APK:** [View VirusTotal Report](https://www.virustotal.com/gui/file/c661a4a129d1958a0568869711b9a638c55f50537adadfc346c4079ce968b53f/detection)
+- **Windows x64 ZIP:** [View VirusTotal Report](https://www.virustotal.com/gui/file/4049f615c3f324ca6819b102630846d9cce809976038ffa57916bf11c18f9e8c/detection)
+
 ---
 
 ## Key Capabilities (Works in Airplane Mode)
