@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verify PDF Digital Signature (PKCS#7) Offline on Android, Windows & Linux</title>
+  <meta name="description" content="Inspect digital signatures, signer certificate details, and byte-range integrity on Form 16, GST certificates, bank statements, and court PDFs 100% offline." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ananth170302005.github.io/document-suit-releases/verify-pdf-signature-offline.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Document Suit" />
+  <meta property="og:title" content="Verify PDF Digital Signature (PKCS#7) Offline on Android, Windows & Linux" />
+  <meta property="og:description" content="Inspect digital signatures, signer certificate details, and byte-range integrity on Form 16, GST certificates, bank statements, and court PDFs 100% offline." />
+  <meta property="og:url" content="https://ananth170302005.github.io/document-suit-releases/verify-pdf-signature-offline.html" />
+  <meta property="og:image" content="https://ananth170302005.github.io/document-suit-releases/screenshots/tools-workspace.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Verify PDF Digital Signature (PKCS#7) Offline on Android, Windows & Linux" />
+  <meta name="twitter:description" content="Inspect digital signatures, signer certificate details, and byte-range integrity on Form 16, GST certificates, bank statements, and court PDFs 100% offline." />
+  <meta name="twitter:image" content="https://ananth170302005.github.io/document-suit-releases/screenshots/tools-workspace.png" />
+  <meta name="theme-color" content="#060b16" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "Verify PDF Digital Signatures (PKCS#7) Offline on Android, Windows & Linux",
+    "description": "Inspect digital signatures, signer certificate details, and byte-range integrity on Form 16, GST certificates, bank statements, and court PDFs 100% offline.",
+    "image": "https://ananth170302005.github.io/document-suit-releases/screenshots/tools-workspace.png",
+    "tool": {
+      "@type": "HowToTool",
+      "name": "Document Suit (Android, Windows, Linux)"
+    },
+    "step": [
+      {
+        "@type": "HowToStep",
+        "position": 1,
+        "name": "Open Signature Inspector in PDF Tools",
+        "text": "Launch Document Suit on Android, Windows, or Linux and select Signature Inspector from the PDF workspace."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 2,
+        "name": "Load Your Signed PDF Locally",
+        "text": "Pick any signed PDF from local storage. Document Suit parses the AcroForm signature dictionary, ByteRange coverage, and embedded X.509 certificate chain on-device."
+      },
+      {
+        "@type": "HowToStep",
+        "position": 3,
+        "name": "Review Signer & Integrity Status",
+        "text": "Inspect the signer common name, issuer, signing timestamp, and whether the signed byte range covers the entire document cleanly."
+      }
+    ]
+  }
+  </script>
+  <style>
+    :root {
+      --bg: #060b16; --surface: #10192d; --surface-2: #16223b;
+      --border: rgba(148, 163, 184, 0.16); --text: #f8fafc;
+      --text-soft: #cbd5e1; --muted: #94a3b8; --accent: #38bdf8;
+      --accent-2: #2563eb; --green: #34d399;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+    header {
+      border-bottom: 1px solid var(--border); background: rgba(6, 11, 22, 0.88);
+      position: sticky; top: 0; z-index: 30; backdrop-filter: blur(12px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 54px 0 32px; }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--accent); margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.14; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .lead { color: var(--text-soft); font-size: 1.05rem; max-width: 720px; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
+      border-radius: 11px; font-weight: 650; font-size: 0.92rem;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .btn:hover { border-color: var(--accent); background: var(--surface-2); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-2), #0284c7); border-color: transparent; color: #fff; }
+    .shot {
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      background: var(--surface); margin: 12px 0 40px;
+    }
+    .shot img { width: 100%; height: auto; display: block; }
+    h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin: 36px 0 16px; }
+    .steps { display: grid; gap: 14px; }
+    .step {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.85rem;
+      background: rgba(56, 189, 248, 0.16); color: var(--accent);
+    }
+    .step h3 { font-size: 1.02rem; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: 0.92rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .card h3 { font-size: 0.98rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.89rem; }
+    .faq { display: grid; gap: 10px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 15px 18px;
+    }
+    summary { cursor: pointer; font-weight: 650; font-size: 0.95rem; }
+    details p { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 0 40px;
+      color: var(--muted); font-size: 0.86rem; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--accent); }
+    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">← Document Suit</a>
+      <nav class="nav-links">
+        <a href="./#download">Download</a>
+        <a href="./#features">All Tools</a>
+        <a href="./#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Offline Cryptographic Verification</span>
+      <h1>Verify PDF Digital Signatures (PKCS#7) Offline on Android, Windows & Linux</h1>
+      <p class="lead">Digitally signed PDFs such as Form 16, GST registration certificates, bank statements, and court orders embed cryptographic PKCS#7 signatures. Document Suit includes a pure local ISO 32000-2 signature inspector so you can verify document integrity without uploading confidential files.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Android-arm64.apk">Download Android APK (v1.1.2)</a>
+        <a class="btn" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Windows-x64.zip">Windows x64 ZIP</a>
+        <a class="btn" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Linux-x64.tar.gz">Linux x64</a>
+      </div>
+      <div class="shot">
+        <img src="screenshots/tools-workspace.png" alt="Document Suit offline PDF toolkit workspace including Signature Inspector" loading="lazy" />
+      </div>
+
+      <h2>How It Works Locally on Your Device</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Open Signature Inspector in PDF Tools</h3>
+            <p>Launch Document Suit on Android, Windows, or Linux and select Signature Inspector from the PDF workspace.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Load Your Signed PDF Locally</h3>
+            <p>Pick any signed PDF from local storage. Document Suit parses the AcroForm signature dictionary, ByteRange coverage, and embedded X.509 certificate chain on-device.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Review Signer & Integrity Status</h3>
+            <p>Inspect the signer common name, issuer, signing timestamp, and whether the signed byte range covers the entire document cleanly.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Why Keep This Workflow Offline?</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>No Confidential File Leaks</h3>
+          <p>Verify client tax filings, legal orders, and signed invoices without sending them to third-party cloud validators.</p>
+        </div>
+        <div class="card">
+          <h3>Cross-Platform Native</h3>
+          <p>Works identically on Android phones, Windows laptops, and Linux workstations without needing Adobe Reader.</p>
+        </div>
+        <div class="card">
+          <h3>Strip or Inspect Attachments Too</h3>
+          <p>Check embedded PDF portfolio attachments and metadata in the same local workspace.</p>
+        </div>
+      </div>
+
+      <h2>Common Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Which signature formats does the offline inspector support?</summary>
+        <p>It inspects standard ISO 32000-2 / PKCS#7 detached and enveloped PDF signatures (adbe.pkcs7.detached, adbe.pkcs7.sha1, and ETSI.CAdES.detached).</p>
+      </details>
+      <details>
+        <summary>Does verifying a signature require internet access?</summary>
+        <p>No. Byte-range hashing and X.509 certificate parsing execute completely offline on your device.</p>
+      </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>© Document Suit v1.1.2 • 100% On-Device Processing</span>
+      <span>
+        <a href="./">Home</a> ·
+        <a href="offline-pdf-privacy.html">PDF Privacy</a> ·
+        <a href="verify-pdf-signature-offline.html">Signature Inspector</a> ·
+        <a href="bulk-qr-from-excel-offline.html">Bulk QR</a> ·
+        <a href="privacy.html">Privacy</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>

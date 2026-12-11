@@ -1,7 +1,36 @@
-# Document Suit
+# Document Suit (v1.1.2)
 
-100% offline PDF compressor (Exact KB), merger, ID card stitcher, redaction, and image utility for **Android, Windows, and Linux**.
+**100% offline PDF suite, Exact KB compressor, PKCS#7 digital signature inspector, batch image converter, and offline QR studio** for **Android, Windows, and Linux** — zero cloud uploads, zero accounts, and zero trackers.
 
-- **Website & Downloads:** https://ananth170302005.github.io/document-suit-releases/
-- **Latest Release & SHA-256 Checksums:** https://github.com/ananth170302005/document-suit-releases/releases/latest
-- **Privacy Policy:** https://ananth170302005.github.io/document-suit-releases/privacy.html
+- **Official Website & Guides:** https://ananth170302005.github.io/document-suit-releases/
+- **All Releases & SHA-256 Checksums:** https://github.com/ananth170302005/document-suit-releases/releases/latest
+
+---
+
+## Direct Downloads (v1.1.2)
+
+| Platform | Package | Direct Link |
+| :--- | :--- | :--- |
+| **Android (Modern 64-bit)** | `DocumentSuit-v1.1.2-Android-arm64.apk` | [Download arm64 APK](https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Android-arm64.apk) |
+| **Android (Universal 32+64-bit)** | `DocumentSuit-v1.1.2-Android-universal.apk` | [Download Universal APK](https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Android-universal.apk) |
+| **Windows 10 / 11 (x64)** | `DocumentSuit-v1.1.2-Windows-x64.zip` | [Download Windows ZIP](https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Windows-x64.zip) |
+| **Linux (x86_64 Portable)** | `DocumentSuit-v1.1.2-Linux-x64.tar.gz` | [Download Linux .tar.gz](https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Linux-x64.tar.gz) |
+| **Linux (Snap Package)** | `DocumentSuit-v1.1.2-Linux-amd64.snap` | [Download .snap](https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Linux-amd64.snap) |
+| **Checksums** | `SHA256SUMS.txt` | [Verify SHA-256](https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/SHA256SUMS.txt) |
+
+---
+
+## Key Capabilities (Works in Airplane Mode)
+
+- **Exact Target KB PDF Compression:** Shrink scanned Aadhaar, PAN, bank statements, and exam PDFs strictly under 100 KB, 200 KB, or 500 KB locally.
+- **PKCS#7 Digital Signature Inspector:** Inspect cryptographic PDF signatures, certificates, and byte-range integrity offline.
+- **Visual Page Organizer & Attachments Manager:** Reorder, rotate, merge, split, redact, stitch front/back ID cards, convert DOCX to PDF, and manage PDF attachments on-device.
+- **Free Unlimited QR Studio & 9-Format Image Converter:** Batch-convert PNG, JPEG, WebP, GIF, ICO, BMP, TIFF, and TGA, or generate 300 DPI PNG/SVG QR codes from `.xlsx` / `.csv` sheets offline.
+- **Fair Pricing:** QR Studio & Image Converter are free forever; PDF tools include **5 free offline files/day** or a **₹39 one-time Universal License** covering up to **7 devices** across Android, Windows, and Linux.
+
+## Offline Workflow Guides
+
+- [Compress & Merge Sensitive PDFs Offline (Safe for Aadhaar & Bank Statements)](https://ananth170302005.github.io/document-suit-releases/offline-pdf-privacy.html)
+- [Verify PDF Digital Signatures (PKCS#7) Offline on Android, Windows & Linux](https://ananth170302005.github.io/document-suit-releases/verify-pdf-signature-offline.html)
+- [Free Offline Bulk QR Code Generator from Excel (.xlsx / .csv)](https://ananth170302005.github.io/document-suit-releases/bulk-qr-from-excel-offline.html)
+- [Privacy Policy](https://ananth170302005.github.io/document-suit-releases/privacy.html) · [License](https://ananth170302005.github.io/document-suit-releases/license.html)
