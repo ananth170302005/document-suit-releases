@@ -171,7 +171,7 @@
     .nav-links a { transition: color 0.15s ease; }
     .nav-links a:hover { color: var(--text); }
     .nav-cta {
-      background: linear-gradient(135deg, var(--accent-2), #0284c7);
+      background: linear-gradient(135deg, var(--accent-2), #0369a1);
       color: #fff !important;
       padding: 9px 16px; border-radius: 10px; font-weight: 600;
       box-shadow: 0 6px 18px rgba(37, 99, 235, 0.32);
@@ -225,15 +225,15 @@
     }
     .btn:hover { transform: translateY(-1px); border-color: var(--accent); background: var(--surface-2); }
     .btn-primary {
-      background: linear-gradient(135deg, #2563eb, #0284c7);
+      background: linear-gradient(135deg, #2563eb, #0369a1);
       border-color: transparent; color: #fff;
       box-shadow: 0 12px 30px rgba(37, 99, 235, 0.38);
     }
-    .btn-primary:hover { filter: brightness(1.08); border-color: transparent; background: linear-gradient(135deg, #2563eb, #0284c7); }
+    .btn-primary:hover { filter: brightness(1.08); border-color: transparent; background: linear-gradient(135deg, #2563eb, #0369a1); }
     .btn-meta {
       font-size: 0.78rem; font-weight: 600;
       padding: 2px 8px; border-radius: 999px;
-      background: rgba(255, 255, 255, 0.16);
+      background: rgba(6, 11, 22, 0.32);
     }
     .hero-checks {
       display: flex; flex-wrap: wrap; gap: 10px 20px;
@@ -370,7 +370,7 @@
     }
     .dl-btn:hover { border-color: var(--accent); background: #1c2c4a; }
     .card.recommended .dl-btn.primary-dl {
-      background: linear-gradient(135deg, #2563eb, #0284c7);
+      background: linear-gradient(135deg, #2563eb, #0369a1);
       border-color: transparent; color: #fff;
     }
     .card.recommended .dl-btn.primary-dl:hover { filter: brightness(1.08); }
@@ -378,7 +378,7 @@
       font-size: 0.82rem; color: var(--muted);
       display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap;
     }
-    .dl-sub a { color: var(--accent); font-weight: 550; }
+    .dl-sub a { color: var(--accent); font-weight: 550; display: inline-block; padding: 8px 2px; }
     .dl-sub a:hover { text-decoration: underline; }
 
     /* Verify Strip */
@@ -397,7 +397,7 @@
     .copy-btn {
       background: var(--surface-2); color: var(--text);
       border: 1px solid var(--border); border-radius: 8px;
-      padding: 6px 11px; font-size: 0.8rem; font-weight: 600; cursor: pointer;
+      padding: 10px 14px; min-height: 40px; font-size: 0.82rem; font-weight: 600; cursor: pointer;
     }
     .copy-btn:hover { border-color: var(--accent); color: var(--accent); }
 
@@ -539,6 +539,7 @@
       align-items: center; gap: 16px;
     }
     .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .foot-links a { display: inline-block; padding: 8px 2px; }
     .foot-links a:hover { color: var(--text); }
 
     @media (max-width: 920px) {
@@ -584,7 +585,7 @@
       <div>
         <div class="pill">
           <span class="dot"></span>
-          <span>Works in Airplane Mode • <strong id="ver-badge">Latest Release</strong></span>
+          <span>Works in Airplane Mode • <strong id="ver-badge">v1.1.2</strong></span>
         </div>
         <h1>Process Sensitive PDFs <span>100% Offline</span>—Never Upload Again.</h1>
         <p class="hero-sub">
@@ -708,7 +709,7 @@
           <p>Release-signed APK with embedded native PDF engine. Compact 64-bit build for modern devices, plus universal 32+64-bit APK.</p>
           <a id="dl-android-arm64" class="dl-btn primary-dl" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Android-arm64.apk">
             <span>Download APK (arm64)</span>
-            <span id="size-android-arm64">~20 MB</span>
+            <span id="size-android-arm64">21.1 MB</span>
           </a>
           <div class="dl-sub">
             <a id="dl-android-univ" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Android-universal.apk">Universal APK (32+64-bit)</a>
@@ -729,7 +730,7 @@
           <p>Clean portable ZIP archive—extract anywhere and launch immediately with zero background services, updaters, or telemetry.</p>
           <a id="dl-windows" class="dl-btn primary-dl" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Windows-x64.zip">
             <span>Download Windows ZIP</span>
-            <span id="size-windows">x64</span>
+            <span id="size-windows">25.1 MB</span>
           </a>
           <div class="dl-sub">
             <span>Extract &amp; run <code>document_suit.exe</code></span>
@@ -750,7 +751,7 @@
           <p>Lightweight native bundle as a portable <code>.tar.gz</code> with one-command launcher installer, or <code>.snap</code> package.</p>
           <a id="dl-linux-tar" class="dl-btn primary-dl" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Linux-x64.tar.gz">
             <span>Download Linux (.tar.gz)</span>
-            <span id="size-linux-tar">x64</span>
+            <span id="size-linux-tar">24.3 MB</span>
           </a>
           <div class="dl-sub">
             <a id="dl-linux-snap" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Linux-amd64.snap">Download .snap package</a>
@@ -788,11 +789,11 @@
         <p>Filter by workflow to inspect the complete local PDF, security, image, and QR engine.</p>
       </div>
 
-      <div class="filter-row" role="tablist" aria-label="Filter features">
-        <button class="filter-btn active" type="button" data-filter="all">All Tools (9)</button>
-        <button class="filter-btn" type="button" data-filter="pdf">PDF Engine</button>
-        <button class="filter-btn" type="button" data-filter="security">Privacy &amp; Security</button>
-        <button class="filter-btn" type="button" data-filter="free">Free Unlimited</button>
+      <div class="filter-row" role="group" aria-label="Filter features">
+        <button class="filter-btn active" type="button" aria-pressed="true" data-filter="all">All Tools (9)</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="pdf">PDF Engine</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="security">Privacy &amp; Security</button>
+        <button class="filter-btn" type="button" aria-pressed="false" data-filter="free">Free Unlimited</button>
       </div>
 
       <div class="feat-grid">
@@ -1088,7 +1089,6 @@
     (function () {
       document.getElementById("yr").textContent = new Date().getFullYear();
 
-      // OS Detection & Recommended Card
       const ua = navigator.userAgent.toLowerCase();
       let os = "android";
       if (ua.includes("android")) os = "android";
@@ -1103,27 +1103,36 @@
       const primaryCta = document.getElementById("primary-cta");
       const primaryLabel = document.getElementById("primary-cta-label");
       const primarySize = document.getElementById("primary-cta-size");
-      const labels = {
-        android: "Download for Android",
-        windows: "Download for Windows",
-        linux: "Download for Linux"
+      const map = {
+        android: { label: "Download for Android", link: "dl-android-arm64", size: "size-android-arm64" },
+        windows: { label: "Download for Windows", link: "dl-windows", size: "size-windows" },
+        linux: { label: "Download for Linux", link: "dl-linux-tar", size: "size-linux-tar" }
       };
-      if (primaryLabel) primaryLabel.textContent = labels[os] || "Download Free";
+      const pick = map[os];
+      if (pick && primaryCta) {
+        const dl = document.getElementById(pick.link);
+        const sz = document.getElementById(pick.size);
+        if (dl) primaryCta.href = dl.href;
+        if (primaryLabel) primaryLabel.textContent = pick.label;
+        if (primarySize && sz) primarySize.textContent = sz.textContent;
+      }
 
-      // Feature Category Filter
       const filterBtns = document.querySelectorAll(".filter-btn");
       const featCards = document.querySelectorAll(".feat");
       filterBtns.forEach((btn) => {
         btn.addEventListener("click", () => {
           const cat = btn.dataset.filter;
-          filterBtns.forEach((b) => b.classList.toggle("active", b === btn));
+          filterBtns.forEach((b) => {
+            const active = b === btn;
+            b.classList.toggle("active", active);
+            b.setAttribute("aria-pressed", String(active));
+          });
           featCards.forEach((c) => {
             c.classList.toggle("hidden", cat !== "all" && c.dataset.cat !== cat);
           });
         });
       });
 
-      // Copy SHA-256 verification command
       const copyBtn = document.getElementById("copy-sha");
       const shaCmd = document.getElementById("sha-cmd");
       if (copyBtn && shaCmd) {
@@ -1134,58 +1143,6 @@
           }).catch(() => {});
         });
       }
-
-      const fmtSize = (bytes) => {
-        if (!bytes) return "";
-        return (bytes / (1024 * 1024)).toFixed(1) + " MB";
-      };
-
-      // Dynamically wire latest GitHub Release assets + sizes
-      fetch("https://api.github.com/repos/ananth170302005/document-suit-releases/releases/latest")
-        .then((r) => (r.ok ? r.json() : null))
-        .then((rel) => {
-          if (!rel || !Array.isArray(rel.assets)) return;
-          if (rel.tag_name) {
-            const vb = document.getElementById("ver-badge");
-            const nv = document.getElementById("nav-ver");
-            if (vb) vb.textContent = rel.tag_name;
-            if (nv) nv.textContent = rel.tag_name;
-          }
-
-          const findAsset = (re) => rel.assets.find((a) => re.test(a.name));
-          const map = [
-            ["dl-android-arm64", "size-android-arm64", /Android-arm64\.apk$/i],
-            ["dl-android-univ", null, /Android-universal\.apk$/i],
-            ["dl-windows", "size-windows", /Windows-x64\.zip$/i],
-            ["dl-linux-tar", "size-linux-tar", /Linux-x64\.tar\.gz$/i],
-            ["dl-linux-snap", null, /Linux-amd64\.snap$/i],
-            ["dl-sha256", null, /^SHA256SUMS\.txt$/i],
-          ];
-
-          const primaryMap = {};
-          map.forEach(([linkId, sizeId, pattern]) => {
-            const asset = findAsset(pattern);
-            if (!asset) return;
-            const el = document.getElementById(linkId);
-            if (el) el.href = asset.browser_download_url;
-            const sz = fmtSize(asset.size);
-            if (sizeId && sz) {
-              const sEl = document.getElementById(sizeId);
-              if (sEl) sEl.textContent = sz;
-            }
-            if (linkId === "dl-android-arm64") primaryMap.android = { url: asset.browser_download_url, size: sz };
-            if (linkId === "dl-windows") primaryMap.windows = { url: asset.browser_download_url, size: sz };
-            if (linkId === "dl-linux-tar") primaryMap.linux = { url: asset.browser_download_url, size: sz };
-          });
-
-          if (primaryCta && primaryMap[os]) {
-            primaryCta.href = primaryMap[os].url;
-            if (primarySize && primaryMap[os].size) {
-              primarySize.textContent = primaryMap[os].size;
-            }
-          }
-        })
-        .catch(() => {});
     })();
   </script>
 </body>
