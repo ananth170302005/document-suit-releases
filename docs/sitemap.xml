@@ -11,12 +11,27 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://ananth170302005.github.io/document-suit-releases/compress-pdf-under-100kb-200kb-offline.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ananth170302005.github.io/document-suit-releases/stitch-id-card-front-back-pdf-offline.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
     <loc>https://ananth170302005.github.io/document-suit-releases/verify-pdf-signature-offline.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://ananth170302005.github.io/document-suit-releases/bulk-qr-from-excel-offline.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://ananth170302005.github.io/document-suit-releases/offline-batch-image-converter.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>

@@ -39,4 +39,7 @@
 - [Compress & Merge Sensitive PDFs Offline (Safe for Aadhaar & Bank Statements)](https://ananth170302005.github.io/document-suit-releases/offline-pdf-privacy.html)
 - [Verify PDF Digital Signatures (PKCS#7) Offline on Android, Windows & Linux](https://ananth170302005.github.io/document-suit-releases/verify-pdf-signature-offline.html)
 - [Free Offline Bulk QR Code Generator from Excel (.xlsx / .csv)](https://ananth170302005.github.io/document-suit-releases/bulk-qr-from-excel-offline.html)
+- [Compress PDF Under 100KB or 200KB Offline for Exam & Government Portals](https://ananth170302005.github.io/document-suit-releases/compress-pdf-under-100kb-200kb-offline.html)
+- [Stitch Front & Back of an ID Card onto One PDF Page Offline](https://ananth170302005.github.io/document-suit-releases/stitch-id-card-front-back-pdf-offline.html)
+- [Free Offline 9-Format Batch Image Converter (PNG, JPEG, WebP, ICO)](https://ananth170302005.github.io/document-suit-releases/offline-batch-image-converter.html)
 - [Privacy Policy](https://ananth170302005.github.io/document-suit-releases/privacy.html) · [License](https://ananth170302005.github.io/document-suit-releases/license.html)

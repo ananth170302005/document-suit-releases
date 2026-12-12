@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stitch ID Card Front and Back onto One PDF Page Offline (Android, Windows & Linux)</title>
+  <meta name="description" content="Combine front and back scans or photos of Aadhaar, PAN, Voter ID, or Driving License onto a single aligned A4 PDF page 100% offline with zero cloud uploads." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://ananth170302005.github.io/document-suit-releases/stitch-id-card-front-back-pdf-offline.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="Document Suit" />
+  <meta property="og:title" content="Stitch ID Card Front and Back onto One PDF Page Offline (Android, Windows & Linux)" />
+  <meta property="og:description" content="Combine front and back scans or photos of Aadhaar, PAN, Voter ID, or Driving License onto a single aligned A4 PDF page 100% offline with zero cloud uploads." />
+  <meta property="og:url" content="https://ananth170302005.github.io/document-suit-releases/stitch-id-card-front-back-pdf-offline.html" />
+  <meta property="og:image" content="https://ananth170302005.github.io/document-suit-releases/screenshots/tools-workspace.png" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Stitch ID Card Front and Back onto One PDF Page Offline (Android, Windows & Linux)" />
+  <meta name="twitter:description" content="Combine front and back scans or photos of Aadhaar, PAN, Voter ID, or Driving License onto a single aligned A4 PDF page 100% offline with zero cloud uploads." />
+  <meta name="twitter:image" content="https://ananth170302005.github.io/document-suit-releases/screenshots/tools-workspace.png" />
+  <meta name="theme-color" content="#060b16" />
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "Stitch Front & Back of an ID Card onto One PDF Page — 100% Offline",
+      "description": "Combine front and back scans or photos of Aadhaar, PAN, Voter ID, or Driving License onto a single aligned A4 PDF page 100% offline with zero cloud uploads.",
+      "image": "https://ananth170302005.github.io/document-suit-releases/screenshots/tools-workspace.png",
+      "tool": {
+        "@type": "HowToTool",
+        "name": "Document Suit (Android, Windows, Linux)"
+      },
+      "step": [
+        {
+          "@type": "HowToStep",
+          "position": 1,
+          "name": "Select ID Card Stitch in Document Suit",
+          "text": "Launch Document Suit on Android, Windows, or Linux—even in Airplane Mode—and open the ID Card Stitch tool inside the PDF suite."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 2,
+          "name": "Pick Front and Back Photos or Scans",
+          "text": "Choose the front image and back image directly from your gallery or local folder. Document Suit scales and centers both sides cleanly onto a single A4 page."
+        },
+        {
+          "@type": "HowToStep",
+          "position": 3,
+          "name": "Optional: Redact or Compress Under 200 KB",
+          "text": "Export the stitched one-page PDF locally, then optionally mask sensitive digits with Permanent Redaction or shrink it to an exact KB target before submitting."
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Can I use phone camera photos (JPEG/PNG) for front and back ID stitching?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Document Suit accepts standard PNG, JPEG, and WebP photos directly from your phone or computer and outputs a clean single-page PDF."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I also black out my Aadhaar number or phone number before sharing?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Use Document Suit's Permanent Local Redaction tool on the output PDF to permanently black out sensitive regions on-device."
+          }
+        }
+      ]
+    }
+  ]
+}
+  </script>
+  <style>
+    :root {
+      --bg: #060b16; --surface: #10192d; --surface-2: #16223b;
+      --border: rgba(148, 163, 184, 0.16); --text: #f8fafc;
+      --text-soft: #cbd5e1; --muted: #94a3b8; --accent: #38bdf8;
+      --accent-2: #2563eb; --green: #34d399;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 0 22px; }
+    header {
+      border-bottom: 1px solid var(--border); background: rgba(6, 11, 22, 0.88);
+      position: sticky; top: 0; z-index: 30; backdrop-filter: blur(12px);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.05rem; display: flex; align-items: center; gap: 8px; }
+    .nav-links { display: flex; gap: 18px; font-size: 0.9rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 54px 0 32px; }
+    .eyebrow {
+      display: inline-block; font-size: 0.76rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: 0.09em; color: var(--accent); margin-bottom: 10px;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.14; letter-spacing: -0.025em; margin-bottom: 14px; }
+    .lead { color: var(--text-soft); font-size: 1.05rem; max-width: 720px; margin-bottom: 24px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 12px 18px;
+      border-radius: 11px; font-weight: 650; font-size: 0.92rem;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+    .btn:hover { border-color: var(--accent); background: var(--surface-2); }
+    .btn-primary { background: linear-gradient(135deg, var(--accent-2), #0284c7); border-color: transparent; color: #fff; }
+    .shot {
+      border: 1px solid var(--border); border-radius: 16px; overflow: hidden;
+      background: var(--surface); margin: 12px 0 40px;
+    }
+    .shot img { width: 100%; height: auto; display: block; }
+    h2 { font-size: 1.45rem; letter-spacing: -0.02em; margin: 36px 0 16px; }
+    .steps { display: grid; gap: 14px; }
+    .step {
+      display: flex; gap: 14px; align-items: flex-start;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .step-num {
+      width: 30px; height: 30px; border-radius: 999px; flex-shrink: 0;
+      display: grid; place-items: center; font-weight: 800; font-size: 0.85rem;
+      background: rgba(56, 189, 248, 0.16); color: var(--accent);
+    }
+    .step h3 { font-size: 1.02rem; margin-bottom: 4px; }
+    .step p { color: var(--muted); font-size: 0.92rem; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px;
+    }
+    .card h3 { font-size: 0.98rem; margin-bottom: 6px; }
+    .card p { color: var(--muted); font-size: 0.89rem; }
+    .faq { display: grid; gap: 10px; }
+    details {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 12px; padding: 15px 18px;
+    }
+    summary { cursor: pointer; font-weight: 650; font-size: 0.95rem; }
+    details p { color: var(--muted); font-size: 0.9rem; margin-top: 10px; }
+    footer {
+      border-top: 1px solid var(--border); margin-top: 48px; padding: 28px 0 40px;
+      color: var(--muted); font-size: 0.86rem; display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 12px;
+    }
+    footer a { color: var(--accent); }
+    @media (max-width: 720px) { .grid-3 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./">← Document Suit</a>
+      <nav class="nav-links">
+        <a href="./#download">Download</a>
+        <a href="./#features">All Tools</a>
+        <a href="./#pricing">Pricing</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Offline ID Card Stitcher</span>
+      <h1>Stitch Front & Back of an ID Card onto One PDF Page — 100% Offline</h1>
+      <p class="lead">Banks, HR onboarding portals, landlords, and SIM/KYC forms routinely ask for both sides of an Aadhaar card, PAN card, Voter ID, or Driving License in a single one-page PDF. Document Suit aligns front and back scans onto one clean page locally without sending ID photos to online merger sites.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Android-arm64.apk">Download Android APK (v1.1.2)</a>
+        <a class="btn" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Windows-x64.zip">Windows x64 ZIP</a>
+        <a class="btn" href="https://github.com/ananth170302005/document-suit-releases/releases/download/v1.1.2/DocumentSuit-v1.1.2-Linux-x64.tar.gz">Linux x64</a>
+      </div>
+      <div class="shot">
+        <img src="screenshots/tools-workspace.png" alt="Document Suit offline workspace featuring ID Card Stitch and PDF tools" loading="lazy" />
+      </div>
+
+      <h2>How It Works Locally on Your Device</h2>
+      <div class="steps">
+        <div class="step">
+          <div class="step-num">1</div>
+          <div>
+            <h3>Select ID Card Stitch in Document Suit</h3>
+            <p>Launch Document Suit on Android, Windows, or Linux—even in Airplane Mode—and open the ID Card Stitch tool inside the PDF suite.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">2</div>
+          <div>
+            <h3>Pick Front and Back Photos or Scans</h3>
+            <p>Choose the front image and back image directly from your gallery or local folder. Document Suit scales and centers both sides cleanly onto a single A4 page.</p>
+          </div>
+        </div>
+        <div class="step">
+          <div class="step-num">3</div>
+          <div>
+            <h3>Optional: Redact or Compress Under 200 KB</h3>
+            <p>Export the stitched one-page PDF locally, then optionally mask sensitive digits with Permanent Redaction or shrink it to an exact KB target before submitting.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2>Why Run This Offline?</h2>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Never Upload Government IDs</h3>
+          <p>Keep Aadhaar numbers, QR codes, addresses, and signatures off third-party web servers permanently.</p>
+        </div>
+        <div class="card">
+          <h3>Print & Portal Ready Layout</h3>
+          <p>Automatically aligns front and back onto one tidy page—ideal for KYC uploads and local print/xerox shops.</p>
+        </div>
+        <div class="card">
+          <h3>7-Device Family & Shop Pack</h3>
+          <p>Start free with 5 offline PDFs/day, or pay ₹39 once to unlock unlimited offline PDF tools across 7 devices.</p>
+        </div>
+      </div>
+
+      <h2>Common Questions</h2>
+      <div class="faq">
+      <details>
+        <summary>Can I use phone camera photos (JPEG/PNG) for front and back ID stitching?</summary>
+        <p>Yes. Document Suit accepts standard PNG, JPEG, and WebP photos directly from your phone or computer and outputs a clean single-page PDF.</p>
+      </details>
+      <details>
+        <summary>Can I also black out my Aadhaar number or phone number before sharing?</summary>
+        <p>Yes. Use Document Suit's Permanent Local Redaction tool on the output PDF to permanently black out sensitive regions on-device.</p>
+      </details>
+      </div>
+    </section>
+
+    <footer>
+      <span>© Document Suit v1.1.2 • 100% On-Device Processing</span>
+      <span>
+        <a href="./">Home</a> ·
+        <a href="compress-pdf-under-100kb-200kb-offline.html">Exact KB PDF</a> ·
+        <a href="stitch-id-card-front-back-pdf-offline.html">ID Card Stitch</a> ·
+        <a href="offline-batch-image-converter.html">Image Converter</a> ·
+        <a href="offline-pdf-privacy.html">PDF Privacy</a> ·
+        <a href="verify-pdf-signature-offline.html">Signatures</a> ·
+        <a href="bulk-qr-from-excel-offline.html">Bulk QR</a> ·
+        <a href="privacy.html">Privacy</a>
+      </span>
+    </footer>
+  </main>
+</body>
+</html>
